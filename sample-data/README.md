@@ -1,0 +1,1 @@
+Synthetic sample data is generated in `src/main/resources/database/h2/data.sql`. It contains 60 patients, 11 providers, 6 departments, 125 encounters, diagnoses, medications, and lab results. No real patient information is used.

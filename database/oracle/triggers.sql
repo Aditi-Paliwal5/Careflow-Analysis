@@ -1,0 +1,4 @@
+CREATE OR REPLACE TRIGGER trg_cf_patient_audit AFTER INSERT OR UPDATE ON cf_patients FOR EACH ROW BEGIN INSERT INTO cf_audit_log(actor, action, entity_name, entity_reference, details) VALUES (SYS_CONTEXT('USERENV','SESSION_USER'), CASE WHEN INSERTING THEN 'INSERT' ELSE 'UPDATE' END, 'PATIENT', :NEW.medical_record_number, 'Patient demographic change captured'); END;
+/
+CREATE OR REPLACE TRIGGER trg_cf_encounter_transition BEFORE UPDATE OF status, discharge_date ON cf_encounters FOR EACH ROW BEGIN IF :NEW.status = 'CLOSED' AND :NEW.discharge_date IS NULL THEN RAISE_APPLICATION_ERROR(-20020, 'Closed encounters require a discharge date.'); END IF; IF :NEW.discharge_date IS NOT NULL AND :NEW.discharge_date < :NEW.admission_date THEN RAISE_APPLICATION_ERROR(-20021, 'Discharge date cannot be before admission date.'); END IF; END;
+/

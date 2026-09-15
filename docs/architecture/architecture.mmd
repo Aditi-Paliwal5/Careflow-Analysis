@@ -1,0 +1,7 @@
+﻿flowchart LR
+  UI[Server-rendered UI] --> Router
+  API[REST API] --> Router
+  Router --> Services[Service Layer]
+  Services --> Repository[JDBC Repository]
+  Repository --> H2[(Embedded H2 Database)]
+  OracleScripts[Oracle SQL/PLSQL Scripts] -. deployment reference .-> Oracle[(Oracle Database)]

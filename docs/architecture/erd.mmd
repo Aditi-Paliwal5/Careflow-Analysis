@@ -1,0 +1,8 @@
+﻿erDiagram
+  PATIENTS ||--o{ ENCOUNTERS : has
+  PROVIDERS ||--o{ ENCOUNTERS : performs
+  DEPARTMENTS ||--o{ PROVIDERS : owns
+  DEPARTMENTS ||--o{ ENCOUNTERS : routes
+  ENCOUNTERS ||--o{ DIAGNOSES : records
+  ENCOUNTERS ||--o{ MEDICATIONS : orders
+  ENCOUNTERS ||--o{ LAB_RESULTS : produces
