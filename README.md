@@ -1,9 +1,5 @@
 # CareFlow Analytics & Clinical Reporting Platform
 
-## Why this project is relevant to the Oracle Software Engineer role
-
-CareFlow Analytics demonstrates Java development, SQL-heavy reporting, PL/SQL deployment assets, relational data modeling, debugging/root-cause analysis, unit testing, auditability, and healthcare workflow awareness in one runnable portfolio project.
-
 ## Quick Start
 
 Windows: `run.bat`
